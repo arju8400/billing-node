@@ -1,0 +1,7 @@
+{
+  "name": "billing-node",
+  "version": "1.0.0",
+  "scripts": { "start": "node server.js", "test": "node test.js" },
+  "engines": { "node": ">=22.13" },
+  "dependencies": { "express": "4.21.2", "pdfkit": "0.15.2", "exceljs": "4.4.0" }
+}

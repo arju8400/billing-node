@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Billing</title><link rel="stylesheet" href="style.css">
+<main>
+<form id="login" hidden><h1 id="lt">Log in</h1><div class="row">
+  <input name="username" placeholder="Username" required><input name="password" type="password" placeholder="Password" required></div><button>Continue</button></form>
+<div id="app" hidden>
+<nav><a href="#bill">New bill</a><a href="#history">History</a><a href="#customers">Customers</a><a href="#settings" class="adm">Settings</a><button id="out">Log out</button></nav>
+<section id="bill"><h1>New bill</h1><form id="bf">
+  <div class="row"><input id="cname" list="cl" placeholder="Customer name"><datalist id="cl"></datalist><input id="cphone" placeholder="Phone"><input id="caddress" placeholder="Address"><input id="cgstin" placeholder="Customer GSTIN"></div>
+  <div class="scroll"><table><thead><tr><th>Item<th>Qty<th>Price ₹<th>Disc %<th>Tax %<th></tr></thead><tbody id="rows"></tbody></table></div>
+  <button type="button" id="add">Add item</button>
+  <div class="row"><select id="dtype"><option value="flat">Bill discount ₹</option><option value="percent">Bill discount %</option></select><input id="dval" type="number" min="0" step="0.01" value="0"></div>
+  <p class="total" id="total"></p><button>Save bill</button></form><p id="done"></p></section>
+<section id="history"><h1>History</h1><div class="row noprint"><input id="search" placeholder="Name, phone or #number"><input id="from" type="date"><input id="to" type="date"></div>
+  <p class="noprint"><a id="csv">Export CSV</a> <a id="xlsx">Export Excel</a></p><div class="scroll" id="list"></div></section>
+<section id="customers"><h1>Customers</h1><div class="scroll" id="clist"></div></section>
+<section id="settings"><h1>Invoice template</h1><form id="sf"><div class="row">
+  <input name="shop" placeholder="Shop name"><input name="address" placeholder="Shop address"><input name="gstin" placeholder="Shop GSTIN"><input name="footer" placeholder="Footer message"><label>Heading colour <input name="color" type="color"></label></div><button>Save template</button></form>
+  <h1>Add staff</h1><form id="uf"><div class="row"><input name="username" placeholder="Username" required><input name="password" type="password" placeholder="Password (6+)" required></div><button>Add staff</button></form></section>
+<p id="msg" role="status"></p></div>
+</main>
+<script src="app.js"></script>
